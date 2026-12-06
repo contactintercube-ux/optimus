@@ -1,0 +1,26 @@
+# OptimusCity
+User-agent: *
+# Application endpoints.
+Disallow: /api/
+# Public rendering assets, images and downloads.
+Allow: /assets/
+Allow: /en/assets/
+Allow: /fonts/
+Allow: /images/
+Allow: /media/
+Allow: /materials/
+Allow: /models/
+Allow: /vendor/
+
+# Yandex URL normalization: campaign IDs and article return links.
+Clean-param: utm_id&gclid&dclid&yclid&fbclid&msclkid&openstat&etext&roistat_visit
+Clean-param: from /news/
+Clean-param: from /en/news/
+Clean-param: from&origin /blog/
+Clean-param: from&origin /en/blog/
+
+# OpenAI training crawler.
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://optimus-city.com/sitemap.xml

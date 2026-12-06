@@ -1,0 +1,51 @@
+.map-action {
+  position: absolute;
+  z-index: 2;
+  inset: auto 12px 44px auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  min-height: 44px;
+  background: #fff;
+  color: var(--primary);
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  font: 500 13px/18px "Golos Text", sans-serif;
+  box-shadow: 0 2px 12px #1c1b2326;
+}
+.map-action:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.map-action-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+}
+.map-action-icon svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+.map-action-icon svg + svg { transform: translate(-22px, 22px); }
+@media (prefers-reduced-motion: no-preference) {
+  .map-action-icon svg { transition: transform 400ms var(--ease); }
+  .map-action:is(:focus-visible, :active) svg:first-child { transform: translate(22px, -22px); }
+  .map-action:is(:focus-visible, :active) svg + svg { transform: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .map-action:hover svg:first-child { transform: translate(22px, -22px); }
+    .map-action:hover svg + svg { transform: none; }
+  }
+}
